@@ -10,10 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0b5e91b8560fd7f4da91989030f96be3, type: 3}
-  m_Name: TanktracksScriptableobject
+  m_Name: WheelsScriptableobject
   m_EditorClassIdentifier: Assembly-CSharp::RobotPartData
   partName: Tanktracks
   partType: 2
-  prefab: {fileID: 8152686956973816471, guid: 609f1e1267a79ee45bfa24cbef3895e0, type: 3}
-  weight: 70
-  power: 85
+  prefab: {fileID: 5780767560998056537, guid: 3f2f1a3a530306e4b9660f6d070f6015, type: 3}
+  weight: 35
+  power: 45

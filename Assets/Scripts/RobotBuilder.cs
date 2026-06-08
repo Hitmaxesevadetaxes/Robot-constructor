@@ -60,21 +60,33 @@ public class RobotBuilder : MonoBehaviour
 
     private void SpawnPart(RobotPartType type, int index)
     {
+        GameObject spawnedObj = null;
+
         // Видаляємо старий об'єкт і спавнимо новий
         switch (type)
         {
             case RobotPartType.Head:
                 if (currentHeadObj != null) Destroy(currentHeadObj);
                 currentHeadObj = Instantiate(allHeads[index].prefab, headAnchor);
+                spawnedObj = currentHeadObj;
                 break;
             case RobotPartType.Torso:
                 if (currentTorsoObj != null) Destroy(currentTorsoObj);
                 currentTorsoObj = Instantiate(allTorsos[index].prefab, torsoAnchor);
+                spawnedObj = currentTorsoObj;
                 break;
             case RobotPartType.Legs:
                 if (currentLegsObj != null) Destroy(currentLegsObj);
                 currentLegsObj = Instantiate(allLegs[index].prefab, legsAnchor);
+                spawnedObj = currentLegsObj;
                 break;
+        }
+
+        // Примусово ставимо деталь рівно в центр її анкора
+        if (spawnedObj != null)
+        {
+            spawnedObj.transform.localPosition = Vector3.zero;
+            spawnedObj.transform.localRotation = Quaternion.identity;
         }
     }
 
@@ -107,10 +119,10 @@ public class RobotBuilder : MonoBehaviour
 
         foreach (var rend in renderers)
         {
-            
+            // Для стандартного пайплайну (Built-in)
             rend.material.color = color;
 
-            
+            // Для URP (Universal Render Pipeline)
             if (rend.material.HasProperty("_BaseColor"))
             {
                 rend.material.SetColor("_BaseColor", color);
