@@ -104,10 +104,18 @@ public class RobotBuilder : MonoBehaviour
     {
         if (part == null) return;
         Renderer[] renderers = part.GetComponentsInChildren<Renderer>();
+
         foreach (var rend in renderers)
         {
-            // Використовуємо material, щоб створити інстанс матеріалу і не зламати інші префаби
+            /
             rend.material.color = color;
+
+            
+            if (rend.material.HasProperty("_BaseColor"))
+            {
+                rend.material.SetColor("_BaseColor", color);
+            }
         }
     }
+}
 }

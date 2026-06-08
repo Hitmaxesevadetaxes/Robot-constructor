@@ -1,20 +1,23 @@
 using UnityEngine;
-using TMPro; // Або UnityEngine.UI, якщо використовуєте стандартний Text
+using TMPro;
 
 public class UIManager : MonoBehaviour
 {
+    [Header("UI Elements")]
     [SerializeField] private TextMeshProUGUI weightText;
     [SerializeField] private TextMeshProUGUI powerText;
 
+    [Header("References")]
+    // Посилання на наш білдер, щоб змінювати кольори
+    [SerializeField] private RobotBuilder robotBuilder;
+
     private void OnEnable()
     {
-        // Підписуємося на оновлення статистики
         RobotBuilder.OnStatsUpdated += UpdateStatsDisplay;
     }
 
     private void OnDisable()
     {
-        // Обов'язково відписуємося, щоб уникнути витоків пам'яті
         RobotBuilder.OnStatsUpdated -= UpdateStatsDisplay;
     }
 
@@ -22,5 +25,25 @@ public class UIManager : MonoBehaviour
     {
         weightText.text = $"Weight: {weight} kg";
         powerText.text = $"Power: {power} EN";
+    }
+
+    // --- Проміжні методи для кнопок кольору ---
+
+    public void SetRedColor()
+    {
+        if (robotBuilder != null)
+            robotBuilder.ChangeRobotColor(Color.red);
+    }
+
+    public void SetGreenColor()
+    {
+        if (robotBuilder != null)
+            robotBuilder.ChangeRobotColor(Color.green);
+    }
+
+    public void SetBlueColor()
+    {
+        if (robotBuilder != null)
+            robotBuilder.ChangeRobotColor(Color.blue);
     }
 }
