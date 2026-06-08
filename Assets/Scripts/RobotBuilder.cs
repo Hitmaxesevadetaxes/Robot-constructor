@@ -107,7 +107,7 @@ public class RobotBuilder : MonoBehaviour
 
         foreach (var rend in renderers)
         {
-            /
+            
             rend.material.color = color;
 
             
@@ -117,5 +117,4 @@ public class RobotBuilder : MonoBehaviour
             }
         }
     }
-}
 }
