@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b5e91b8560fd7f4da91989030f96be3, type: 3}
+  m_Name: SphericHeadScriptableobject
+  m_EditorClassIdentifier: Assembly-CSharp::RobotPartData
+  partName: SphericHead
+  partType: 0
+  prefab: {fileID: 6329503036259640017, guid: 7d07d0f6b6b00934f9de22331c060af5, type: 3}
+  weight: 15
+  power: 20
